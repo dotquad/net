@@ -1,3 +1,5 @@
+import { parseIPv6 } from "./subnet";
+
 export type QueryKind = "IPv4" | "IPv6" | "CIDR" | "ASN" | "Domain";
 
 export interface Detected {
@@ -7,15 +9,9 @@ export interface Detected {
 }
 
 const IPV4 = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
-const IPV6 = /^[0-9a-f:]+(:\d{1,3}(\.\d{1,3}){3})?$/i;
 
-function isIpv6(v: string): boolean {
-  if (!v.includes(":") || !IPV6.test(v)) return false;
-  const doubles = v.split("::").length - 1;
-  if (doubles > 1) return false;
-  const groups = v.split(":").filter(Boolean);
-  return groups.length <= 8 && groups.every((g) => g.includes(".") || g.length <= 4);
-}
+/** A whole address, so a time ("12:34") or a half-typed address isn't one. */
+const isIpv6 = (v: string) => parseIPv6(v) !== null;
 
 /** Works out what the smart search box holds, as the design's "one box for everything". */
 export function detect(query: string): Detected {
