@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-30
+
 ### Fixed
 
 - `detect()` takes only whole IPv6 addresses. It read "12:34" as an address and "2001:db8:1/64" as a range.
